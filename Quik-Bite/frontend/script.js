@@ -8,6 +8,12 @@ window.addEventListener('DOMContentLoaded', () => {
       logo.style.transform = "scale(1)";
     }, 200);
   }
+  // Init testimonials fade-in + flash deals
+  if (testimonialList) {
+    testimonialList.style.opacity = 0.6;
+    testimonialList.style.transform = "translateY(40px)";
+  }
+  document.querySelectorAll('.flash-deals .banner')[0]?.classList.add('active');
 });
 
 // ---------- NAVBAR LINK RIPPLE EFFECT ----------
@@ -29,27 +35,52 @@ if (searchInput) {
   });
 }
 
-// ---------- LOGIN MODAL LOGIC ----------
+// ---------- GENERIC MODAL LOGIC ----------
 function openModal(id) {
-  document.getElementById(id).classList.add("active");
+  document.getElementById(id)?.classList.add("active");
 }
 function closeModal(id) {
-  document.getElementById(id).classList.remove("active");
+  document.getElementById(id)?.classList.remove("active");
 }
+// Modal close X logic for all modals
+document.getElementById("closeLoginBtn")?.addEventListener("click", function() {
+  closeModal("loginModal");
+});
+document.getElementById("closeSignupBtn")?.addEventListener("click", function() {
+  closeModal("signupModal");
+});
+document.getElementById("closeCorporateBtn")?.addEventListener("click", function() {
+  closeModal("corporateModal");
+});
+document.getElementById("closePartnerBtn")?.addEventListener("click", function() {
+  closeModal("partnerModal");
+});
 
+// Close modal when clicking outside modal card (all modals)
+["loginModal", "signupModal", "corporateModal", "partnerModal"].forEach(modalId => {
+  document.getElementById(modalId)?.addEventListener("click", function(e) {
+    if (e.target === this) {
+      closeModal(modalId);
+    }
+  });
+});
+
+// ---------- OPEN MODALS ON NAVBAR CLICK ----------
 document.getElementById("openLoginBtn")?.addEventListener("click", function(e) {
   e.preventDefault();
   openModal("loginModal");
 });
-
-document.getElementById("closeLoginBtn")?.addEventListener("click", function() {
-  closeModal("loginModal");
+document.getElementById("openSignupBtn")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  openModal("signupModal");
 });
-
-document.getElementById("loginModal")?.addEventListener("click", function(e) {
-  if (e.target === this) {
-    closeModal("loginModal");
-  }
+document.getElementById("openCorporateBtn")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  openModal("corporateModal");
+});
+document.getElementById("openPartnerBtn")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  openModal("partnerModal");
 });
 
 // ---------- LOGIN FORM VALIDATION ----------
@@ -76,6 +107,42 @@ document.getElementById("loginForm")?.addEventListener("submit", function(e) {
     msg.style.color = "#d62407";
     msg.textContent = "Invalid email or password.";
   }
+});
+
+// ---------- SIGNUP FORM VALIDATION ----------
+document.getElementById("signupForm")?.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value.trim();
+  const msg = document.getElementById("signupMsg");
+
+  if (!name || !email || !password) {
+    msg.textContent = "Please fill all fields.";
+    msg.style.color = "#d62407";
+    return;
+  }
+  // Add more validations as desired, like password length, email format
+
+  // Simulate signup success
+  msg.style.color = "#2e7d32";
+  msg.textContent = "Signup successful! You can now log in.";
+  setTimeout(() => {
+    closeModal("signupModal");
+    openModal("loginModal");
+  }, 1400);
+});
+
+// ---------- MODAL-TO-MODAL NAVIGATION ----------
+document.getElementById("openSignupBtn2")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  closeModal("loginModal");
+  openModal("signupModal");
+});
+document.getElementById("openLoginBtn2")?.addEventListener("click", function(e) {
+  e.preventDefault();
+  closeModal("signupModal");
+  openModal("loginModal");
 });
 
 // ---------- FLASH DEALS CAROUSEL ----------
@@ -151,13 +218,4 @@ if (testimonialList) {
     }
   });
 }
-
-// ---------- PAGE INIT DEFAULT ANIMATIONS ----------
-window.addEventListener('DOMContentLoaded', () => {
-  if (testimonialList) {
-    testimonialList.style.opacity = 0.6;
-    testimonialList.style.transform = "translateY(40px)";
-  }
-  document.querySelectorAll('.flash-deals .banner')[0]?.classList.add('active');
-});
 
