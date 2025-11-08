@@ -17,7 +17,7 @@ Key Features:
 -Modular codebase for easy customization
 
 Tech Stack:
-HTML5, CSS3 (responsive & modern styles), JavaScript/React (optional), Node.js/Express (backend), API integration ready
+HTML5, CSS3 (responsive & modern styles), JavaScript/React (optional)
 
 Get Started:
 Clone the repo and run locally
